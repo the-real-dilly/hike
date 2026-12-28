@@ -1,0 +1,17 @@
+# 46er
+
+A personal Adirondack High Peaks tracker. Start from zero, select **Log Hike**, and choose every peak on the outing. Enter mileage and gain for the entire trip. Use **Journal** to edit entries and **Settings** to export or restore a JSON backup.
+
+Entries live in localStorage on the current browser and origin. Back up before switching devices, hosts or browser profiles. Import replaces the journal after confirmation.
+
+## Development
+
+Use Node.js 22.12+ and npm. Run `npm ci`, then `npm run dev`. Run `npm test` for journal tests or `npm run build` to generate the production site in `dist/`. Serve the contents of that directory at the root of a static web host.
+
+## Sources
+
+- [Adirondack 46ers](https://adk46er.org/peaks/) for ranks and elevations
+- [Adirondack High Peaks](https://en.wikipedia.org/wiki/Adirondack_High_Peaks) on Wikipedia for summit coordinates
+- [Mapzen terrain tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and USGS for local hillshade rendering. The map is for progress tracking only.
+- Original AI-generated illustrations of mountain scenery. These are artistic interpretations.
+- DM Sans and Newsreader via Fontsource, and Lucide icons
