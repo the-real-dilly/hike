@@ -82,7 +82,7 @@ export default function PeakMap({ initial, summited, detail, select }) {
             className="terrain"
             alt=""
             draggable="false"
-            src="/images/relief.webp"
+            src={import.meta.env.BASE_URL + 'images/relief.webp'}
             style={{ left, top, width: 1792 * scale, height: 1536 * scale }}
           />
           {visible.map((p) => {

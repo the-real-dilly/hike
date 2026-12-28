@@ -6,7 +6,11 @@ Entries live in localStorage on the current browser and origin. Back up before s
 
 ## Development
 
-Use Node.js 22.12+ and npm. Run `npm ci`, then `npm run dev`. Run `npm test` for journal tests or `npm run build` to generate the production site in `dist/`. Serve the contents of that directory at the root of a static web host.
+Use Node.js 22.12+ and npm. Run `npm ci`, then `npm run dev`. Run `npm test` for journal tests or `npm run build` to generate the production site in `dist/`. The production build uses relative asset paths and works under a subdirectory.
+
+## GitHub Pages
+
+The [live tracker](https://the-real-dilly.github.io/hike/) is served from the compiled files in `dist/`. The Pages workflow tests, builds and deploys each push to `main`. Keep the publishing source set to GitHub Actions under Settings → Pages.
 
 ## Sources
 

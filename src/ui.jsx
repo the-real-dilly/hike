@@ -11,7 +11,7 @@ export function PeakArt({ id }) {
     <span className="art" aria-hidden="true">
       <span
         style={{
-          backgroundImage: 'url(/images/peaks' + sheet + '.webp)',
+          backgroundImage: `url(${import.meta.env.BASE_URL}images/peaks${sheet}.webp)`,
           backgroundSize: cols * 100 + '% ' + rows * 100 + '%',
           backgroundPosition: (col / (cols - 1)) * 100 + '% ' + (row / (rows - 1)) * 100 + '%',
         }}

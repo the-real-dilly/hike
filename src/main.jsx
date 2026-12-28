@@ -46,7 +46,7 @@ function Header({ page, log, settings }) {
     <header>
       <div className="wrap bar">
         <a href="#overview" className="brand" aria-label="46er overview" onClick={() => setMenu(false)}>
-          <img src="/mountains.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'mountains.svg'} alt="" />
           46er
         </a>
         <nav aria-label="Main">{links}</nav>
