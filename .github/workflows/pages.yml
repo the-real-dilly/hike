@@ -15,6 +15,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: read
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,6 +33,29 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Branch-based Pages also publishes the raw checkout on every push.
+      # Let it finish first so the compiled app is the final deployment.
+      - name: Wait for branch publishing if enabled
+        if: github.event_name == 'push'
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" == workflow ]]; then
+            exit 0
+          fi
+          runs="repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA"
+          for i in {1..12}; do
+            id=$(gh api "$runs" --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].id // empty')
+            if [[ -n "$id" ]]; then
+              echo "Waiting for GitHub Pages run $id"
+              while [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .status)" != completed ]]; do
+                sleep 5
+              done
+              exit 0
+            fi
+            sleep 5
+          done
 
   deploy:
     needs: build

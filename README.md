@@ -10,7 +10,7 @@ Use Node.js 22.12+ and npm. Run `npm ci`, then `npm run dev`. Run `npm test` for
 
 ## GitHub Pages
 
-The [live tracker](https://the-real-dilly.github.io/hike/) is served from the compiled files in `dist/`. The Pages workflow tests, builds and deploys each push to `main`. Keep the publishing source set to GitHub Actions under Settings → Pages.
+The [live tracker](https://the-real-dilly.github.io/hike/) is served from the compiled files in `dist/`. The Pages workflow tests, builds and deploys each push to `main`. With branch publishing enabled, it waits for GitHub's default Pages job to finish before publishing the compiled site. Choosing GitHub Actions as the source under Settings → Pages skips the redundant branch deployment.
 
 ## Sources
 
